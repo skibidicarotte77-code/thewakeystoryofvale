@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111318">
+<title>The Wacky History of Vale</title>
+<style>
+:root {
+  --bg:#0c0e12;
+  --panel:#151820;
+  --paper:#fbfaf7;
+  --text:#272727;
+  --muted:#a9adb7;
+  --gold:#d9a35f;
+  --line:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 10%,rgba(217,163,95,.12),transparent 28%),
+    radial-gradient(circle at 85% 30%,rgba(111,91,150,.12),transparent 30%),
+    var(--bg);
+  color:white;
+  font-family:Georgia,"Times New Roman",serif;
+}
+.hero{
+  min-height:72vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:60px 22px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  width:420px;height:420px;
+  border:1px solid rgba(217,163,95,.16);
+  border-radius:50%;
+  box-shadow:0 0 100px rgba(217,163,95,.08);
+}
+.hero-inner{position:relative;z-index:1;max-width:760px}
+.kicker{
+  color:var(--gold);
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font:700 11px Arial,sans-serif;
+  margin-bottom:18px;
+}
+.hero h1{
+  font-size:clamp(43px,10vw,82px);
+  line-height:.98;
+  margin:0;
+  letter-spacing:-2px;
+}
+.hero p{
+  max-width:570px;
+  margin:22px auto 30px;
+  color:#c5c8cf;
+  font:16px/1.7 Arial,sans-serif;
+}
+.start{
+  display:inline-block;
+  padding:13px 20px;
+  border:1px solid rgba(217,163,95,.55);
+  border-radius:999px;
+  color:white;
+  text-decoration:none;
+  font:600 13px Arial,sans-serif;
+  transition:.25s;
+}
+.start:hover{background:var(--gold);color:#111}
+.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(18px);
+  background:rgba(12,14,18,.78);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:900px;margin:auto;padding:10px 15px;
+  display:flex;justify-content:center;gap:8px;
+}
+.nav button{
+  border:0;background:transparent;color:#aeb2bb;
+  padding:10px 16px;border-radius:999px;
+  font:600 13px Arial,sans-serif;cursor:pointer;
+  transition:.25s;
+}
+.nav button.active{background:#fff;color:#15171b}
+main{max-width:850px;margin:auto;padding:42px 15px 80px}
+.book-page{
+  display:none;
+  animation:fade .35s ease;
+}
+.book-page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.paper{
+  background:var(--paper);
+  color:var(--text);
+  border-radius:22px;
+  padding:clamp(28px,7vw,62px);
+  box-shadow:0 25px 80px rgba(0,0,0,.28);
+  position:relative;
+  overflow:hidden;
+}
+.paper::after{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(var(--gold),transparent 80%);
+}
+.chapter-no{
+  color:#ad7535;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font:700 11px Arial,sans-serif;
+}
+h2{
+  font-size:clamp(35px,8vw,58px);
+  line-height:1.02;
+  margin:12px 0 40px;
+  letter-spacing:-1.5px;
+}
+.story p{
+  font-size:18px;
+  line-height:1.9;
+  margin:0 0 22px;
+}
+.story .dialogue{
+  margin:26px 0;
+  padding:15px 20px;
+  border-left:3px solid var(--gold);
+  background:#f4efe8;
+  border-radius:0 12px 12px 0;
+  font-style:italic;
+}
+.divider{
+  text-align:center;
+  color:#c7b7a1;
+  letter-spacing:8px;
+  margin:38px 0;
+}
+.controls{
+  display:flex;gap:12px;margin-top:42px;
+}
+.controls button{
+  flex:1;border:0;border-radius:12px;padding:14px;
+  background:#17191e;color:white;cursor:pointer;
+  font:600 13px Arial,sans-serif;
+  transition:.2s;
+}
+.controls button:hover{transform:translateY(-2px);background:#292d35}
+.controls button:disabled{opacity:.25;transform:none}
+footer{
+  text-align:center;color:#777;padding:30px 15px 45px;
+  font:12px Arial,sans-serif;
+}
+@media(max-width:520px){
+  .hero{min-height:66vh;padding:45px 18px}
+  .hero h1{letter-spacing:-1.5px}
+  main{padding:25px 11px 55px}
+  .paper{border-radius:17px;padding:27px 21px}
+  .story p{font-size:17px;line-height:1.82}
+  .nav-inner{overflow:auto;justify-content:flex-start;padding-left:10px}
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="kicker">An ancestor story</div>
+    <h1>The Wacky<br>History of Vale</h1>
+    <p>A strange family, mysterious objects, questionable decisions… and absolutely no normal days.</p>
+    <a class="start" href="#book" onclick="showPage(0)">Begin the story ↓</a>
+  </div>
+</section>
+
+<div class="nav" id="book">
+  <div class="nav-inner">
+    <button onclick="showPage(0)">Introduction</button>
+    <button onclick="showPage(1)">Chapter 1</button>
+  </div>
+</div>
+
+<main>
+  <section class="book-page">
+    <article class="paper">
+      <div class="chapter-no">The Wacky History of Vale</div>
+      <h2>Introduction</h2>
+      <div class="story"><p class="">Hello! My name is e03_6, and the story I’m about to tell you is the story of my ancestor… and trust me, you’re not ready for this! 😭</p>
+<p class="">So… where should we start?</p>
+<p class="">Let’s start from the beginning! Lol, I’m not going to keep you waiting! So sit back, relax, and get ready to read the very wacky story of this little Vale…</p></div>
+      <div class="controls">
+        <button disabled>← Previous</button>
+        <button onclick="showPage(1)">Chapter 1 →</button>
+      </div>
+    </article>
+  </section>
+
+  <section class="book-page">
+    <article class="paper">
+      <div class="chapter-no">Chapter 1</div>
+      <h2>The Beginning of the Chaos</h2>
+      <div class="story"><p class="">In another world, far, far away, a young man of 45 named Vale lived in the town of Britishman.</p>
+<p class="">Vale lived in a strange and beautiful house with someone whose name was Stephanie. Their home was unlike any other in town, filled with mysterious rooms, unusual objects, and secrets that seemed to have been there long before they arrived.</p>
+<p class="">Vale was a rather mysterious man, while Stephanie was curious, energetic, and never afraid to ask questions. Together, they lived a seemingly ordinary life… or at least, that is what everyone thought.</p>
+<p class="">But there was much more to Vale, Stephanie, Britishman, and the people around them than anyone could imagine.</p>
+<p class="">Just another day, while Vale was quietly sitting on the sofa, Stephanie, his daughter, came to him with some very important news.</p>
+<p class="dialogue">“Dad… I’m pregnant!”</p>
+<p class="">Vale was overjoyed.</p>
+<p class="">He couldn&#x27;t believe it. He was going to become a father!</p>
+<p class="">Without wasting another second, Vale jumped up from the sofa and rushed outside to tell the neighbor the incredible news.</p>
+<p class="dialogue">“I’ve just become a father!” he shouted.</p>
+<p class="">And just like that, an ordinary day in Britishman became the beginning of a very wacky story…</p>
+<p class="">Vale announced to everyone that he was going to be a father. He and Stephanie began telling the whole family, starting with Grandma, a woman over 1,000 years old who had somehow married a lamppost.</p>
+<p class="">When Grandma heard the news, she was a little annoyed.</p>
+<p class="">She looked at Vale and said:</p>
+<p class="dialogue">««You dare have a child with that ass-face? Oh, my son… I didn’t raise you like that!»»</p>
+<p class="">Vale stood there in complete silence.</p>
+<p class="">Stephanie, meanwhile, probably wished she had never suggested telling Grandma first.</p>
+<p class="">Then Stephanie snapped:</p>
+<p class="dialogue">««You&#x27;re the one who&#x27;s a real ass, Grandma! You married a lamppost without any emotion when you could have married Elon Musk, you bitch!»»</p>
+<p class="">And just like that, the family celebration was already off to a fantastic start.</p>
+<p class="">But Vale wasn&#x27;t going to let Grandma ruin his happiness.</p>
+<p class="">He shook his head and said:</p>
+<p class="dialogue">««I don&#x27;t care what you say. Stephanie is the best woman there is! Plus, she&#x27;s got one of those fucking asses!»»</p>
+<p class="">Grandma stared at him for a moment.</p>
+<p class="">Then she sighed.</p>
+<p class="dialogue">««My son… you&#x27;ll see. She&#x27;s going to pull off a 1v50 behind your back. And when that happens, don&#x27;t come crying to me!»»</p>
+<p class="">Vale raised an eyebrow.</p>
+<p class="">Grandma continued:</p>
+<p class="dialogue">««It&#x27;s going to be Mia Khalifa at this rate!»»</p>
+<p class="">Vale had absolutely no idea what Grandma was talking about.</p>
+<p class="">But somehow, he had a feeling this family was going to be a lot more complicated than he thought.</p>
+<p class="">Later that day, Vale and Stephanie returned home.</p>
+<p class="">As Vale walked through the house, he stopped in front of one of his ancestor&#x27;s strangest possessions: an air fryer.</p>
+<p class="">Its name was Bale.</p>
+<p class="">Yes. Bale.</p>
+<p class="">And this wasn&#x27;t an ordinary air fryer.</p>
+<p class="">Bale could cook anything without putting anything inside it.</p>
+<p class="">No food. No ingredients. Nothing.</p>
+<p class="">You simply told Bale what you wanted, waited a few seconds, and somehow… it appeared.</p>
+<p class="dialogue">“Now that&#x27;s what I call technology,” Vale said proudly.</p>
+<p class="">Bale remained completely silent.</p>
+<p class="">After all, it was an air fryer.</p>
+<p class="">Or was it?</p>
+<p class="">Because in this house, you could never be completely sure what was normal and what wasn&#x27;t.</p>
+<p class="">A few weeks later, Stephanie gave birth to triplets!</p>
+<p class="">The first, and supposedly the strongest, was Vali.</p>
+<p class="">The second was Vala.</p>
+<p class="">And the third was Valo.</p>
+<p class="">Vale was overjoyed. He picked up Vali and Vala and proudly held them in his arms.</p>
+<p class="">Unfortunately, there was one tiny problem.</p>
+<p class="">He had completely forgotten about Valo.</p>
+<p class="">Valo was still lying on the floor of the bedroom, completely forgotten.</p>
+<p class="">A little while later, Vali and Vala came looking for their father.</p>
+<p class="dialogue">“Dad… you forgot Valo.”</p>
+<p class="">Vale froze.</p>
+<p class="">He slowly turned around.</p>
+<p class="dialogue">“Valo?”</p>
+<p class="">The children nodded.</p>
+<p class="">Vale looked toward the bedroom, completely confused.</p>
+<p class="dialogue">“Who the hell is this?”</p>
+<p class="">And somewhere in the bedroom, Valo was probably wondering the exact same thing.</p>
+<p class="">Later, Vale took the children to the park to play.</p>
+<p class="">The day was going perfectly normally… which, in Britishman, was already suspicious.</p>
+<p class="">As Vale walked past a notice board, something immediately caught his attention.</p>
+<p class="">An enormous advertisement was hanging right in the middle.</p>
+<p class="">FREE HOUSE!</p>
+<p class="">Vale&#x27;s eyes widened.</p>
+<p class="">And then he saw the location.</p>
+<p class="">AssCity.</p>
+<p class="">His favorite town.</p>
+<p class="">A completely free house… in AssCity?!</p>
+<p class="">Vale couldn&#x27;t believe his luck.</p>
+<p class="dialogue">“Finally!” he shouted.</p>
+<p class="">The children stared at him.</p>
+<p class="">Vale pointed excitedly at the advertisement.</p>
+<p class="dialogue">“We&#x27;re moving!”</p>
+<p class="">Except Valo immediately interrupted him.</p>
+<p class="dialogue">“Dad, you forgot Valo again! Please go get him!”</p>
+<p class="">Vale looked at him, completely confused.</p>
+<p class="dialogue">“Again, my angel, my baby, my love… who the hell is this Valo?!”</p>
+<p class="dialogue">SLAP!</p>
+<p class="">Stephanie had had enough.</p>
+<p class="dialogue">“YOUR OTHER SON, YOU ASSHOLE!”</p>
+<p class="">Vale rubbed his cheek and stared at her.</p>
+<p class="dialogue">“Okay, okay! But do you really want me to destroy your ass?”</p>
+<p class="">There was a long, painfully awkward silence.</p>
+<p class="">Everyone stared at Vale.</p>
+<p class="">Vale stared back.</p>
+<p class="">Then he cleared his throat.</p>
+<p class="dialogue">“Anyway… let&#x27;s move on from this awkward moment. Bruuu.”</p>
+<p class="">The family began packing up their belongings at home.</p>
+<p class="">For once, Vale decided to show Valo some affection.</p>
+<p class="">He walked over to him and gave him a hug.</p>
+<p class="">It was the first hug Vale had ever given Valo in his entire life.</p>
+<p class="">Valo&#x27;s eyes opened wide in complete shock.</p>
+<p class="">He couldn&#x27;t believe it.</p>
+<p class="">His father was finally hugging him!</p>
+<p class="">Then, without warning, Vale picked him up and threw him straight out the window.</p>
+<p class="dialogue">“OH FUCK! Don&#x27;t look at me like that, you devil!”</p>
+<p class="">Valo flew through the air.</p>
+<p class="dialogue">PLOP!</p>
+<p class="">He landed directly on his buttocks in the garden.</p>
+<p class="">There was a moment of complete silence.</p>
+<p class="">Valo slowly stood up, covered in dirt and looking absolutely traumatized.</p>
+<p class="">Vale looked out of the window.</p>
+<p class="dialogue">“…Well. That went better than expected.”</p>
+<p class="">And somehow, nobody in the family was even surprised anymore.</p></div>
+      <div class="controls">
+        <button onclick="showPage(0)">← Introduction</button>
+        <button disabled>Next chapter →</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>TheWakeyHistoryOfVale.com · © The Wacky History of Vale</footer>
+
+<script>
+function showPage(n){
+  document.querySelectorAll('.book-page').forEach((p,i)=>p.classList.toggle('active',i===n));
+  document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',i===n));
+  document.getElementById('book').scrollIntoView({behavior:'smooth'});
+}
+showPage(0);
+</script>
+</body>
+</html>
